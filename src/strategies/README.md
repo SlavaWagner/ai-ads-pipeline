@@ -47,6 +47,6 @@ Das Fundament (01) ist Voraussetzung für die gesamte Pipeline. Die Ausroll- und
 
 ## Verwendung
 
-Jede Skill-Datei lässt sich einzeln verwenden – sei es als Claude Skill, in Custom GPTs, als Systeminstruktion für Make-AI-Agenten oder als Briefing-Dokument für das Team.
+Jede Skill-Datei lässt sich einzeln verwenden – sei es als Claude Skill, in Custom GPTs, als Systeminstruktion für AI-Agenten oder als Briefing-Dokument für das Team.
 
 Die Skills sind so geschrieben, dass die `description` im Frontmatter das Triggering steuert (wann der Skill angewandt wird) und der Body die operative Anleitung liefert.

@@ -42,7 +42,7 @@ The package orchestrates autonomous persistent agents to handle end-to-end copyw
    - Produces 15 headlines and 4 descriptions per group with tight story spines.
 3. **Quality & Review Agent (`reviewer`)**:
    - Hard character limit enforcement (Headlines: max 30 chars, Long Headlines / Descriptions: max 90 chars).
-   - Removes trailing periods, exclamation marks, and restricted buzzwords (*"ROI"*, *"Boost"*, *"Sofort"*, *"Jetzt"*, *"Bewiesen"*).
+   - Removes trailing periods, exclamation marks, and restricted buzzwords (*"ROI"*, *"Boost"*, *"Immediately"*, *"Now"*, *"Proven"*).
 4. **API Upload Engine (`uploader`)**:
    - Constructs single-batch mutate operations for Google Ads API.
    - Uploads compiled text assets and creates new RSAs or PMax Asset Groups in **`PAUSED`** status for safe verification.
@@ -51,7 +51,7 @@ The package orchestrates autonomous persistent agents to handle end-to-end copyw
 
 ## 3. Mass Pre-Production & Agent Swarm Module
 
-Derived directly from advanced Make.com templates (`Module 309`, `Module 324`, `Module 321`), the pipeline includes an enterprise-grade pre-production engine:
+The pre-production engine runs a multi-stage synthesis and predictive evaluation loop before publishing live ads: it discovers 40 distinct positioning angles grounded in the target landing page, cross-combines them with strategic frameworks and buyer lifecycle stages into vectorized candidate ads (`DecisionMatrix`), and passes the top candidates to a **20-Agent Persona Swarm** (`AgentSwarm`) that simulates real sub-audience feedback and projects performance prior to launch:
 
 - **Up to 400 Cardinal AI Ad Alternatives**: Generates 40 unique, non-repeating angles × 10 variations prior to ad launch.
 - **Strict Landing Page Grounding**: The engine enforces strict alignment with verifiable USPs from the landing page. No invented features, no artificial guarantees.
@@ -64,14 +64,14 @@ Derived directly from advanced Make.com templates (`Module 309`, `Module 324`, `
 
 The repository includes a comprehensive, modular library of individual framework files under [`src/frameworks/`](src/frameworks/), each structured as an isolated, standalone strategy file:
 
-### A. Slava Wagner Automations Frameworks
+### A. Business, Marketing & Copywriting Frameworks in Use
 - **Core Marketing**: [`4P Marketing Mix.md`](src/frameworks/4P%20Marketing%20Mix.md), [`7P Marketing.md`](src/frameworks/7P%20Marketing.md), [`AIDA.md`](src/frameworks/AIDA.md), [`PAS.md`](src/frameworks/PAS.md), [`Copywritings.md`](src/frameworks/Copywritings.md), [`Angles.md`](src/frameworks/Angles.md)
-- **Business Strategy**: [`SWOT-Analyse.md`](src/frameworks/SWOT-Analyse.md), [`Business Model Canvas.md`](src/frameworks/Business%20Model%20Canvas.md), [`Value Proposition Canvas.md`](src/frameworks/Value%20Proposition%20Canvas.md), [`Three Horizons Framework.md`](src/frameworks/Three%20Horizons%20Framework.md), [`Ten Types of Innovation.md`](src/frameworks/Ten%20Types%20of%20Innovation.md), [`Core Competence Analysis.md`](src/frameworks/Core%20Competence%20Analysis.md), [`Value Chain Analysis.md`](src/frameworks/Value%20Chain%20Analysis.md)
+- **Business Strategy**: [SWOT Analysis (`SWOT-Analyse.md`)](src/frameworks/SWOT-Analyse.md), [`Business Model Canvas.md`](src/frameworks/Business%20Model%20Canvas.md), [`Value Proposition Canvas.md`](src/frameworks/Value%20Proposition%20Canvas.md), [`Three Horizons Framework.md`](src/frameworks/Three%20Horizons%20Framework.md), [`Ten Types of Innovation.md`](src/frameworks/Ten%20Types%20of%20Innovation.md), [`Core Competence Analysis.md`](src/frameworks/Core%20Competence%20Analysis.md), [`Value Chain Analysis.md`](src/frameworks/Value%20Chain%20Analysis.md)
 - **Psychology & Personas**: [`Empathy Map.md`](src/frameworks/Empathy%20Map.md), [`Customer Journey Mapping.md`](src/frameworks/Customer%20Journey%20Mapping.md), [`Customer Persona Template.md`](src/frameworks/Customer%20Persona%20Template.md), [`Lifecycles.md`](src/frameworks/Lifecycles.md), [`Market Sophistication.md`](src/frameworks/Market%20Sophistication.md), [`Growth Hacking Funnel.md`](src/frameworks/Growth%20Hacking%20Funnel.md), [`Conversion Funnel Analysis.md`](src/frameworks/Conversion%20Funnel%20Analysis.md), [`Hook Model.md`](src/frameworks/Hook%20Model.md)
 
 ### B. High-Conversion Hook Frameworks (25 Dedicated Hooks)
 Individual, specialized hook definitions testing high-interrupt creative patterns:
-- *Autoritäts-Hook*, *Beweis-Hook*, *Demonstrations-Hook*, *Dringlichkeits-Hook*, *Einzigartigkeits-Hook*, *Fehler-Hook*, *Geheimnis-Hook*, *Identitäts-Hook*, *Insider-Hook*, *Kontrarian-Hook*, *Mechanismus-Hook*, *Mythen-Hook*, *Neugier-Hook*, *Problem-Hook*, *Schmerz-Hook*, *Social-Proof-Hook*, *Spezifitäts-Hook*, *Status-Hook*, *Story-Hook*, *Vergleichs-Hook*, *Vorteils-Hook*, *Warnungs-Hook*, *Wunsch-Traum-Hook*, *Zugehörigkeits-Hook*, *Überraschungs-Hook*.
+- *Authority Hook*, *Proof Hook*, *Demonstration Hook*, *Urgency Hook*, *Uniqueness Hook*, *Mistake Hook*, *Secret Hook*, *Identity Hook*, *Insider Hook*, *Contrarian Hook*, *Mechanism Hook*, *Myth-Busting Hook*, *Curiosity Hook*, *Problem Hook*, *Pain Point Hook*, *Social Proof Hook*, *Specificity Hook*, *Status Hook*, *Story Hook*, *Comparison Hook*, *Benefit Hook*, *Warning Hook*, *Dream Outcome Hook*, *Belonging Hook*, *Surprise Hook*.
 
 ---
 

@@ -25,9 +25,7 @@ export default class CopywriterAgent extends BaseAgent {
       business: 'Business Frameworks.md',
       copywritings: 'Copywritings.md',
       sophistication: 'Market Sophistication.md',
-      swa: 'SWA Alle meine Frameworks.md',
-      'swa-frameworks': 'SWA Alle meine Frameworks.md',
-      all: 'SWA Alle meine Frameworks.md'
+      all: 'Business Frameworks.md'
     };
 
     let fileName = nameMap[cleanKey];
@@ -36,7 +34,7 @@ export default class CopywriterAgent extends BaseAgent {
       if (fs.existsSync(directPath)) {
         return fs.readFileSync(directPath, 'utf8');
       }
-      fileName = 'SWA Alle meine Frameworks.md';
+      fileName = 'Copywritings.md';
     }
 
     const filePath = path.resolve(__dirname, '../frameworks', fileName);

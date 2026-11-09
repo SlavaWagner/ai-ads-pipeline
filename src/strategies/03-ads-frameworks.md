@@ -1,6 +1,6 @@
 ---
 name: ads-frameworks
-description: Sechs Framework-Cluster (Business Frameworks, Copywriting, Market Sophistication, Lifecycle Stages, Angles, Sub-Audiences) mit AI-Scoring-Pre-Selection für die monatliche Asset Creation in Google Ads. Verwende diesen Skill immer wenn der Nutzer AI-Anzeigenalternativen, PAS, MVP Pivots, Blue Ocean, DISG, OCEAN/Big Five, Copywriting-Frameworks, Headline-Typen (Vorteil, Beweis, Dringlichkeit, Paradox, Neugier, Frage), Market Sophistication, Lifecycle-Stage-Ansprache, Scoring-Pre-Selection, AI-Ads-Pipeline, oder Make-AI-Agenten für die Anzeigenerstellung anspricht — auch wenn das Wort "Framework" nicht explizit fällt. Dieser Skill ist das Herzstück der AI-Ads-Pipeline.
+description: Sechs Framework-Cluster (Business Frameworks, Copywriting, Market Sophistication, Lifecycle Stages, Angles, Sub-Audiences) mit AI-Scoring-Pre-Selection für die monatliche Asset Creation in Google Ads. Verwende diesen Skill immer wenn der Nutzer AI-Anzeigenalternativen, PAS, MVP Pivots, Blue Ocean, DISG, OCEAN/Big Five, Copywriting-Frameworks, Headline-Typen (Vorteil, Beweis, Dringlichkeit, Paradox, Neugier, Frage), Market Sophistication, Lifecycle-Stage-Ansprache, Scoring-Pre-Selection, AI-Ads-Pipeline, oder AI-Agenten für die Anzeigenerstellung anspricht — auch wenn das Wort "Framework" nicht explizit fällt. Dieser Skill ist das Herzstück der AI-Ads-Pipeline.
 ---
 
 # SOP – Ads Frameworks der AI Ads Pipeline
@@ -13,7 +13,7 @@ Durch sechs strategisch differenzierte Framework-Cluster verhindern, dass die mo
 
 ## Anwendungsbereich
 
-- **Primär:** Konten mit aktiver AI-Ads-Pipeline (Make-AI-Agent mit Gemini/OpenAI, Google Ads API)
+- **Primär:** Konten mit aktiver AI-Ads-Pipeline (AI-Agent mit Gemini/OpenAI, Google Ads API)
 - **Output-Typ:** AI-Anzeigenalternativen für RSAs und Asset Groups – auf pausiert hochgeladen, manuell aktiviert
 - **Voraussetzung:** "Conversion-Wert maximieren" als Gebotsstrategie, idealerweise mit CRM-Offline-Conversion-Export
 - **Rhythmus:** Monatlich – als Teil des Pipeline-Prozesses
@@ -102,7 +102,7 @@ Ohne expliziten Konservativ-Hinweis bewerten AI-Agenten ihre eigenen Outputs dur
 
 ## Voraussetzungen
 
-- Make-AI-Agent mit Gemini oder OpenAI verbunden
+- AI-Agent mit Gemini oder OpenAI verbunden
 - Google Ads API für Pull der Bestandsanzeigen UND Push der pausierten Alternativen
 - Conversion-Wert-Hierarchie aktiv
 - CRM-Offline-Conversion-Export aktiv (für Lifecycle-Stages-Cluster)

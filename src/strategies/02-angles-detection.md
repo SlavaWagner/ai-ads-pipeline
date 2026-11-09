@@ -1,6 +1,6 @@
 ---
 name: angles-detection
-description: Monatliche Ermittlung neuer Angles für Google Ads aus Wettbewerbs- und Marktanalysen mit AI-Systemen (Claude, Gemini, ChatGPT) und Make-Automatisierungen. Verwende diesen Skill immer wenn der Nutzer Angles, Customer Pain Points, Solution Frames, Competitor Analysis, Wettbewerbsanalyse für Ads, Hook-Recherche, Sub-Audiences-Recherche, Awareness Stages, neue Anzeigenstoßrichtungen, oder die inhaltliche Vorbereitung der AI-Asset-Pipeline anspricht — auch wenn das Wort "Angles Detection" nicht explizit fällt. Dieser Skill ist der inhaltliche Vorlauf zur AI-Asset-Pipeline.
+description: Monatliche Ermittlung neuer Angles für Google Ads aus Wettbewerbs- und Marktanalysen mit AI-Systemen (Claude, Gemini, ChatGPT) und automatisierten AI-Workflows. Verwende diesen Skill immer wenn der Nutzer Angles, Customer Pain Points, Solution Frames, Competitor Analysis, Wettbewerbsanalyse für Ads, Hook-Recherche, Sub-Audiences-Recherche, Awareness Stages, neue Anzeigenstoßrichtungen, oder die inhaltliche Vorbereitung der AI-Asset-Pipeline anspricht — auch wenn das Wort "Angles Detection" nicht explizit fällt. Dieser Skill ist der inhaltliche Vorlauf zur AI-Asset-Pipeline.
 ---
 
 # SOP – Angles Detection & Competitor Analysis
@@ -138,7 +138,7 @@ Die wirkungsvollsten Angles sind oft die, die NIEMAND sonst bedient. Die Wettbew
 
 ## Zwei Methoden: Manuell vs. Automatisiert
 
-| Manuell (Claude/Gemini mit Grounding) | Automatisiert (Make-Workflow) |
+| Manuell (Claude/Gemini mit Grounding) | Automatisiert (Agent-Workflow) |
 |---|---|
 | Prompt-basiert – ad hoc nutzbar | Läuft monatlich automatisch durch |
 | Schnell für einzelne Analysen | Skaliert über viele Kunden parallel |

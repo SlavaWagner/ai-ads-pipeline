@@ -1,6 +1,6 @@
 ---
 name: ai-assets-bulk-launch
-description: Monatliche Massenproduktion von AI-Headlines und Descriptions mit anschließendem Bulk Upload im Google Ads Editor – 2.500 AI Assets pro Launch, 10 Kampagnen × 20 Asset Groups Architektur. Verwende diesen Skill immer wenn der Nutzer Bulk Upload, AI-Headlines, AI-Descriptions, Make-Automatisierung für Ads, 10×20-Architektur, Performance-Max-Asset-Groups in Massen, 14-Tage-Lernphase, oder die operative Ausführung der AI-Ads-Pipeline anspricht — auch ohne explizite Nennung. Output-Skill nach Angles Detection und Ads Frameworks, Input für Budget-Shifting.
+description: Monatliche Massenproduktion von AI-Headlines und Descriptions mit anschließendem Bulk Upload im Google Ads Editor – 2.500 AI Assets pro Launch, 10 Kampagnen × 20 Asset Groups Architektur. Verwende diesen Skill immer wenn der Nutzer Bulk Upload, AI-Headlines, AI-Descriptions, AI-Automatisierung für Ads, 10×20-Architektur, Performance-Max-Asset-Groups in Massen, 14-Tage-Lernphase, oder die operative Ausführung der AI-Ads-Pipeline anspricht — auch ohne explizite Nennung. Output-Skill nach Angles Detection und Ads Frameworks, Input für Budget-Shifting.
 ---
 
 # SOP – AI Assets Bulk Launch für Google Ads
@@ -65,7 +65,7 @@ Pro Offer wird folgende Architektur aufgesetzt:
 - Angles Detection abgeschlossen (Top 10 pro Offer)
 - Konsolidierte Kampagnenstruktur
 - Bestands-Anzeigentexte als Input
-- Make-Automatisierung eingerichtet (oder manuelle Produktion)
+- Automatisierte AI-Pipeline eingerichtet (oder manuelle Produktion)
 - AI-Modell-Zugang
 - Google-Ads-Editor-kompatible Bulk-Upload-Vorlage
 - Manuelles Review der AI-Outputs (Pflichtschritt)
@@ -78,8 +78,8 @@ Pro Offer wird folgende Architektur aufgesetzt:
 - Pro Angle Kern-Botschaft und Relevanz-Andockpunkt festhalten
 - Bestands-Anzeigentexte als Input zusammenstellen
 
-### Schritt 2 – Asset Creation via Make-Pipeline
-- Make-Automatisierung mit Angles als Input
+### Schritt 2 – Asset Creation via AI-Pipeline
+- Automatisierte AI-Pipeline mit Angles als Input
 - AI mit Frameworks (PAS, AIDA, MVP Pivots, Blue Ocean, DISG, OCEAN) und Headline-Typen prompten
 - Ziel-Output: 10.000+ Headlines/Descriptions, davon kuratiert bis zu 2.500 finale Assets
 - Output strukturiert pro Angle und Asset Group ablegen
@@ -137,4 +137,4 @@ Pro Offer wird folgende Architektur aufgesetzt:
 | Asset-Group-Performance nicht zuordenbar | Naming-Convention konsequent (Offer/Angle/Framework/Headline-Typ) |
 | Conversion-Werte schwanken nach Launch | 14 Tage Lernphase einhalten – Anfangsschwankungen sind normal |
 | Bulk Upload schlägt fehl | Vorlagenformat prüfen, Zeichenlimits (30 Headlines / 90 Descriptions) |
-| Make-Automatisierung ineffizient | Module-Ketten prüfen, Iterator/Aggregator richtig setzen |
+| AI-Automatisierung ineffizient | Pipeline-Schritte prüfen, Batch-Verarbeitung und Aggregation sauber abstimmen |
