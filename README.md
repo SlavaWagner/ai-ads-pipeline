@@ -34,7 +34,7 @@ The package orchestrates autonomous persistent agents to handle end-to-end copyw
 ## 2. The Multi-Agent Pipeline
 
 1. **Orchestrator Agent (`orchestrator`)**:
-   - Queries Google Ads SearchStream API v24 to download active campaigns, ad groups, and baseline copy assets.
+   - Queries Google Ads SearchStream API v26 to download active campaigns, ad groups, and baseline copy assets.
    - Evaluates ad candidates against swarm feedback, enforces strict landing page grounding, and filters out unrealistic tester demands.
 2. **Creative Copywriter Agent (`copywriter`)**:
    - Scrapes target landing page content in real-time.
@@ -75,35 +75,55 @@ Individual, specialized hook definitions testing high-interrupt creative pattern
 
 ---
 
-## 5. Installation & Setup
+## 5. Installation & Setup (Google Ads API v26)
 
-### 1. Install Antigravity CLI
+> [!NOTE]
+> **No Developer Token Required:** Google officially retired Google Ads API Developer Tokens on **September 9, 2026**. You no longer need a Developer Token or a Google Ads Manager Account (MCC) to connect to the Google Ads API (`v26`). Authentication is handled directly via Google Cloud OAuth 2.0.
+
+### 1. Google Cloud Console & OAuth Consent Screen Setup
+
+1. **Create or select a Google Cloud Project** in the [Google Cloud Console](https://console.cloud.google.com/).
+2. **Enable the Google Ads API**: Navigate to **APIs & Services > Library**, search for **Google Ads API**, and click **Enable**.
+3. **Select an API Access Tier** in **Google Cloud Console > Google Ads API > Overview**:
+   - **Test Access** *(automatic)*: 15,000 operations/day on test accounts.
+   - **Explorer Access**: 2,880 operations/day on live accounts *(usually auto-approved)*.
+   - **Basic Access**: 15,000 operations/day on live accounts *(requires Google Cloud brand verification)*.
+   - **Standard Access**: Unlimited operations/day.
+4. **Configure the OAuth Consent Screen** under **Google Auth Platform** (**Branding / Audience / Data Access**):
+   - Choose **External** or **Internal** user type, and enter your App Name and contact emails.
+   - Under **Data Access (Scopes)**, add the scope: `https://www.googleapis.com/auth/adwords`.
+   - If using **External** in **Testing** status, add your Google Ads email address under **Audience > Test Users**.
+5. **Create an OAuth 2.0 Client ID** under **Google Auth Platform > Clients** (or **APIs & Services > Credentials**):
+   - Choose **Desktop app**, or **Web application** with Authorized redirect URI `http://localhost:8085`.
+   - Copy your **Client ID** (`clientId`) and **Client Secret** (`clientSecret`).
+6. **Run CLI setup** (step 4 below) with your 10-digit `customerId` (and optional `loginCustomerId` only if accessing a client account through an MCC) — no Developer Token needed.
+
+For a detailed walkthrough, see [`SETUP_GUIDE.md`](SETUP_GUIDE.md).
+
+### 2. Install Antigravity CLI
 ```bash
 npm install -g @google/antigravity-cli
 ```
 
-### 2. Clone Repository & Install Dependencies
+### 3. Clone Repository & Install Dependencies
 ```bash
 git clone https://github.com/SlavaWagner/ai-ads-pipeline.git
 cd ai-ads-pipeline
 npm install
 ```
 
-### 3. Configure Credentials
+### 4. Configure Credentials & Authorize Google Ads
 ```bash
 cp config.example.json config.json
-```
-Edit `config.json` with your Google Ads API & Gemini credentials:
-- `customerId`: 10-digit Google Ads customer ID.
-- `developerToken`: Google Ads developer token.
-- `clientId`: Google Cloud OAuth2 Client ID.
-- `clientSecret`: Google Cloud OAuth2 Client Secret.
-
-### 4. Authorize Google Ads
-```bash
 ai-ads-pipeline setup
 ```
-Starts a local redirect server on port `8085` to securely complete the OAuth2 flow.
+The interactive setup wizard prompts for:
+- `customerId`: Your 10-digit Google Ads customer ID.
+- `loginCustomerId`: *(Optional)* Manager Account (MCC) ID — only needed when accessing a sub-account through an MCC.
+- `clientId` & `clientSecret`: Your Google Cloud OAuth 2.0 Client credentials.
+- `geminiApiKey` & default campaign settings.
+
+When OAuth credentials are provided, `ai-ads-pipeline setup` starts a local redirect server on port `8085` to securely complete the OAuth 2.0 flow and store your refresh token in `config.json` (using Google Ads API `v26`).
 
 ---
 

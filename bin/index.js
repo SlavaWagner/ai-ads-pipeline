@@ -128,12 +128,32 @@ program.addHelpText('before', getAsciiLogo());
 // SETUP Command
 program
   .command('setup')
-  .description('Setup Gemini API Key and Default Campaign Settings')
+  .description('Setup Google Ads API OAuth2 Credentials, Gemini API Key, and Default Campaign Settings')
   .action(async () => {
-    console.log(chalk.bold.cyan('\n=== Agent Swarms Setup ===\n'));
+    console.log(chalk.bold.cyan('\n=== AI Ads Pipeline & Google Ads OAuth2 Setup ===\n'));
     const current = getConfig();
 
     try {
+      const customerId = await input({
+        message: 'Google Ads Customer ID (10 digits, e.g. 123-456-7890):',
+        default: current.customerId || ''
+      });
+
+      const loginCustomerId = await input({
+        message: 'Manager Login Customer ID (MCC, optional - press Enter to skip):',
+        default: current.loginCustomerId || ''
+      });
+
+      const clientId = await input({
+        message: 'Google Cloud OAuth2 Client ID (optional for offline/Gemini-only mode):',
+        default: current.clientId || ''
+      });
+
+      const clientSecret = await input({
+        message: 'Google Cloud OAuth2 Client Secret (optional for offline/Gemini-only mode):',
+        default: current.clientSecret || ''
+      });
+
       const geminiApiKey = await input({
         message: 'Gemini API Key (Optional, for live LLM Swarm Testing):',
         default: current.geminiApiKey || ''
@@ -149,16 +169,94 @@ program
         default: current.defaultUrl || 'https://www.slavawagner.de'
       });
 
-      saveConfig({
+      const updatedConfig = {
         ...current,
+        customerId,
+        loginCustomerId,
+        clientId,
+        clientSecret,
+        googleAdsVersion: current.googleAdsVersion || 'v26',
         geminiApiKey,
         defaultTheme,
         defaultUrl
-      });
+      };
+      saveConfig(updatedConfig);
+
+      if (clientId.trim() && clientSecret.trim()) {
+        console.log(chalk.yellow('\nStarting OAuth2 Authorization Server on port 8085...'));
+        const redirectUri = 'http://localhost:8085';
+        const authUrl = `https://accounts.google.com/o/oauth2/v2/auth?response_type=code&client_id=${encodeURIComponent(clientId.trim())}&redirect_uri=${encodeURIComponent(redirectUri)}&scope=https://www.googleapis.com/auth/adwords&access_type=offline&prompt=consent`;
+
+        console.log(chalk.green('\nPlease open the following link in your web browser to authorize access:\n'));
+        console.log(chalk.underline.blue(authUrl));
+        console.log(chalk.gray('\nWaiting for authorization callback on port 8085 (timeout in 3 minutes)...'));
+
+        let oauthCode = '';
+        const getAuthCodePromise = new Promise((resolve, reject) => {
+          const server = http.createServer(async (req, res) => {
+            try {
+              const urlObj = new URL(req.url, 'http://localhost:8085');
+              const code = urlObj.searchParams.get('code');
+              if (code) {
+                res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8' });
+                res.end('<h1>Authentication successful!</h1><p>You can close this tab now and return to your CLI terminal.</p>');
+                resolve(code);
+              } else {
+                res.writeHead(400);
+                res.end('Authentication failed: No authorization code found in callback URL.');
+                reject(new Error('No authorization code received.'));
+              }
+            } catch (err) {
+              reject(err);
+            } finally {
+              server.close();
+            }
+          });
+
+          server.setTimeout(180000);
+          server.on('timeout', () => {
+            server.close();
+            reject(new Error('OAuth timeout after 3 minutes.'));
+          });
+
+          server.listen(8085, (err) => {
+            if (err) reject(err);
+          });
+        });
+
+        try {
+          oauthCode = await getAuthCodePromise;
+          console.log(chalk.green('✔ Authorization code successfully received!'));
+        } catch (authError) {
+          console.log(chalk.yellow(`\nAutomatic redirect failed: ${authError.message}`));
+          oauthCode = await input({ message: 'Enter authorization code manually (or press Enter to skip):' });
+        }
+
+        if (oauthCode && oauthCode.trim()) {
+          console.log(chalk.yellow('Exchanging authorization code for OAuth2 Refresh Token...'));
+          const tokenResponse = await axios.post('https://oauth2.googleapis.com/token', {
+            code: oauthCode.trim(),
+            client_id: clientId.trim(),
+            client_secret: clientSecret.trim(),
+            redirect_uri: redirectUri,
+            grant_type: 'authorization_code'
+          });
+
+          const { access_token, refresh_token, expires_in } = tokenResponse.data;
+          const finalConfig = getConfig();
+          finalConfig.accessToken = access_token;
+          if (refresh_token) {
+            finalConfig.refreshToken = refresh_token;
+          }
+          finalConfig.tokenExpiry = Date.now() + (expires_in - 300) * 1000;
+          saveConfig(finalConfig);
+          console.log(chalk.green(`✔ OAuth2 Access Token acquired, valid until: ${new Date(finalConfig.tokenExpiry).toLocaleTimeString()}`));
+        }
+      }
 
       console.log(chalk.bold.green('\n[OK] Setup completed successfully! Configurations saved to config.json.\n'));
     } catch (err) {
-      console.error(chalk.red('✖ Setup failed:'), err.message);
+      console.error(chalk.red('✖ Setup failed:'), err.response ? JSON.stringify(err.response.data) : err.message);
     }
   });
 

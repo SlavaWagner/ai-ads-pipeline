@@ -11,28 +11,41 @@ This guide walks you through the initial setup, credential storage, and Google A
 
 ## 1. Prerequisites
 
+> [!NOTE]
+> **No Developer Token Required:** Google officially retired Google Ads API Developer Tokens on **September 9, 2026**. Neither a Developer Token nor a Google Ads Manager Account (MCC) is required to use the Google Ads API (`v26`).
+
 Before setting up the CLI, make sure you have the following ready:
 - **Node.js**: Version 18.0.0 or higher.
 - **Antigravity CLI**: Global installation (`npm install -g @google/antigravity-cli`).
-- **Google Ads Developer Token**: Required to access the Google Ads API (Basic or Standard Access from your Google Ads MCC Manager Account).
-- **Google Ads Customer ID**: The 10-digit ID of the Google Ads client account you want to optimize (e.g. `123-456-7890`).
-- **Google Cloud Project**: An active GCP project with the **Google Ads API** enabled and OAuth2 credentials configured.
+- **Google Ads Customer ID**: The 10-digit ID of the Google Ads account you want to optimize (e.g. `123-456-7890`).
+- **Google Cloud Project**: An active Google Cloud project with the **Google Ads API (v26)** enabled and OAuth 2.0 credentials configured.
 
 ---
 
-## 2. Setting Up OAuth2 Client Credentials in Google Cloud
+## 2. Google Cloud Console & OAuth Consent Screen Setup
 
-To authenticate via Google Ads, you must create OAuth2 Client Credentials in your Google Cloud Console:
+Follow these steps to enable the Google Ads API (`v26`) and create OAuth 2.0 credentials in Google Cloud:
 
-1. Go to the [Google Cloud Console](https://console.cloud.google.com/).
-2. Create or select a project, then navigate to **APIs & Services > OAuth consent screen**.
-3. Configure the consent screen and add the scope: `https://www.googleapis.com/auth/adwords`.
-4. Add your email as a **Test User** (required if your app is in "Testing" publishing status).
-5. Go to **APIs & Services > Credentials**, click **+ Create Credentials**, and select **OAuth client ID**.
-6. Set the **Application type** to `Web application`.
-7. Add the following to **Authorized redirect URIs**:
-   - `http://localhost:8085`
-8. Click **Create** and copy your **Client ID** and **Client Secret**.
+1. **Create or Select a Google Cloud Project**:
+   - Open the [Google Cloud Console](https://console.cloud.google.com/) and create a new project or select an existing one.
+2. **Enable the Google Ads API**:
+   - Go to **APIs & Services > Library**, search for **Google Ads API**, and click **Enable**.
+3. **Select Your API Access Tier**:
+   - Navigate to **Google Cloud Console > Google Ads API > Overview** and choose the access tier that matches your workload:
+     - **Test Access** *(automatic)*: 15,000 operations/day on Google Ads test accounts.
+     - **Explorer Access**: 2,880 operations/day on live accounts *(usually auto-approved)*.
+     - **Basic Access**: 15,000 operations/day on live accounts *(requires Google Cloud brand verification)*.
+     - **Standard Access**: Unlimited operations/day.
+4. **Configure the OAuth Consent Screen**:
+   - Open **Google Auth Platform** (**Branding / Audience / Data Access**).
+   - Select **External** or **Internal**, enter your **App Name** and contact emails.
+   - Under **Data Access (Scopes)**, add the scope: `https://www.googleapis.com/auth/adwords`.
+   - If you selected **External** and your app is in **Testing** mode, add your Google Ads email address as a **Test User** under **Audience**.
+5. **Create an OAuth 2.0 Client ID**:
+   - Navigate to **Google Auth Platform > Clients** (or **APIs & Services > Credentials > + Create Credentials > OAuth client ID**).
+   - Select **Desktop app**, or **Web application** with Authorized redirect URI:
+     - `http://localhost:8085`
+   - Click **Create** and copy your **Client ID** (`clientId`) and **Client Secret** (`clientSecret`).
 
 ---
 
@@ -43,7 +56,7 @@ To authenticate via Google Ads, you must create OAuth2 Client Credentials in you
    npm install -g @google/antigravity-cli
    ```
 
-2. Clone your repository and install local packages:
+2. Clone the repository and install dependencies:
    ```bash
    git clone https://github.com/SlavaWagner/ai-ads-pipeline.git
    cd ai-ads-pipeline
@@ -70,12 +83,14 @@ Run the interactive setup tool:
 ai-ads-pipeline setup
 ```
 
-The CLI will prompt you for the following inputs:
-- **Google Ads Customer ID**: (e.g., `2586797344`)
-- **Google Ads Client ID**: (copied from Google Cloud Console)
-- **Google Ads Client Secret**: (copied from Google Cloud Console)
-- **Google Ads Developer Token**: (your MCC developer token)
-- **Manager Login Customer ID**: (Optional; fill this if your client account is managed through an MCC manager account and requires a `login-customer-id` header).
+The CLI will prompt you for:
+- **Google Ads Customer ID**: Your 10-digit account ID (e.g., `123-456-7890`).
+- **Manager Login Customer ID**: *(Optional)* Only fill this in if your client account is managed through an MCC manager account and requires a `login-customer-id` header.
+- **Google Cloud OAuth2 Client ID**: Copied from Google Cloud Console.
+- **Google Cloud OAuth2 Client Secret**: Copied from Google Cloud Console.
+- **Gemini API Key & Default Campaign Settings**: Optional LLM key and defaults.
+
+*(No Developer Token is required.)*
 
 ### How the Consent Flow Works:
 

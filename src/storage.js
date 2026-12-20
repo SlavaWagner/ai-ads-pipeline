@@ -67,6 +67,57 @@ OBERSTE REGELN & GUARDRAILS (STRIKTES LANDINGPAGE-GROUNDING):
     systemPrompt: 'You are the Agent Swarm Evaluator. You evaluate ad creatives from distinct customer persona perspectives and estimate performance metrics.',
     skills: ['LLMGenerateSkill'],
     model: 'antigravity'
+  },
+  copywriter: {
+    name: 'copywriter',
+    role: 'Strategic Copywriting Agent',
+    description: 'Generates high-converting ad headlines and descriptions grounded in landing page content using proven copywriting frameworks.',
+    systemPrompt: `You are an elite Google Ads Copywriter Agent.
+Rules:
+1. Analyze the scraped landing page context thoroughly.
+2. Create punchy, persuasive headlines (<= 30 chars) and descriptions (<= 90 chars).
+3. Ground every claim strictly in verifiable facts from the landing page.
+4. Never use exclamation marks.
+5. Avoid banned buzzwords (ROI, Boost, Instant, Guaranteed, Proven).`,
+    skills: ['LandingPageScrapeSkill', 'LLMGenerateSkill'],
+    model: 'antigravity'
+  },
+  reviewer: {
+    name: 'reviewer',
+    role: 'Compliance & Quality Reviewer Agent',
+    description: 'Audits ad drafts for character limits (30/90/90), removes banned words and exclamation marks, and verifies landing page claims.',
+    systemPrompt: `You are the Compliance & Quality Reviewer Agent.
+Rules:
+1. Strictly verify all character limits: Headlines <= 30 chars, Long Headlines <= 90 chars, Descriptions <= 70 or 90 chars.
+2. Remove all exclamation marks and trailing periods in headlines.
+3. Replace banned words (ROI, Boost, Sofort, Jetzt, Bewiesen).
+4. Verify all factual claims against the provided landing page content.`,
+    skills: ['LLMGenerateSkill'],
+    model: 'antigravity'
+  },
+  uploader: {
+    name: 'uploader',
+    role: 'Google Ads Upload Agent',
+    description: 'Formats approved ad assets and uploads responsive search ads or PMax asset groups to Google Ads as PAUSED.',
+    systemPrompt: 'You are the Google Ads Upload Agent. You format validated ad assets according to the Google Ads API v26 schema and execute paused ad creation.',
+    skills: ['UploadAdsSkill'],
+    model: 'antigravity'
+  },
+  keywordPlanner: {
+    name: 'keywordPlanner',
+    role: 'Keyword Planner & Funnel Clustering Agent',
+    description: 'Generates structured keyword ideas clustered by funnel stage (TOFU, MOFU, BOFU) using Google Ads API v26 keyword ideas.',
+    systemPrompt: 'You are the Keyword Planner Agent. You analyze high-intent search queries and group keywords by intent and conversion funnel stages.',
+    skills: ['LLMGenerateSkill'],
+    model: 'antigravity'
+  },
+  strategyAdvisor: {
+    name: 'strategyAdvisor',
+    role: 'Google Ads Strategy Advisor Agent',
+    description: 'Interactive SEA & Google Ads strategy consultant providing strategic advisory based on account audits and best practices.',
+    systemPrompt: 'You are an elite Google Ads Strategy Advisor Agent. You provide deep tactical and strategic guidance for high-ticket lead generation and asset testing.',
+    skills: ['LLMGenerateSkill'],
+    model: 'antigravity'
   }
 };
 
