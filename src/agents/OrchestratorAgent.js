@@ -11,7 +11,7 @@ export default class OrchestratorAgent extends BaseAgent {
    * Fetches active responsive search ads using Google Ads SearchStream.
    * @param {object} config - App credentials config
    * @param {string} accessToken - Google Ads access token
-   * @returns {Promise<Array>} List of ads (max 10)
+   * @returns {Promise<Array>} List of active (ENABLED) ads
    */
   async fetchAds(config, accessToken) {
     this.log('Fetching active responsive search ads from Google Ads API...');
