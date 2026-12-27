@@ -24,7 +24,7 @@ function getHeaders(config, accessToken) {
 }
 
 /**
- * Fetches up to 10 active Responsive Search Ads from Google Ads using searchStream.
+ * Fetches all active (ENABLED) Responsive Search Ads from active Search campaigns using searchStream.
  * @param {object} config - Configuration object
  * @param {string} accessToken - Current OAuth2 access token
  * @returns {Promise<Array>} Array of parsed ad objects
@@ -45,10 +45,10 @@ export async function fetchActiveAds(config, accessToken) {
       metrics.cost_micros 
     FROM ad_group_ad 
     WHERE ad_group_ad.ad.type = 'RESPONSIVE_SEARCH_AD' 
-      AND ad_group_ad.status IN ('ENABLED', 'PAUSED') 
-      AND ad_group.status IN ('ENABLED', 'PAUSED') 
-      AND campaign.status IN ('ENABLED', 'PAUSED') 
-    LIMIT 10
+      AND campaign.advertising_channel_type = 'SEARCH' 
+      AND ad_group_ad.status = 'ENABLED' 
+      AND ad_group.status = 'ENABLED' 
+      AND campaign.status = 'ENABLED'
   `.replace(/\s+/g, ' ').trim();
 
   try {
@@ -161,7 +161,7 @@ export async function fetchKeywordIdeas(config, accessToken, seedKeyword) {
 }
 
 /**
- * Fetches up to 10 active Performance Max Asset Groups from Google Ads using searchStream.
+ * Fetches all active (ENABLED) Performance Max Asset Groups from active PMax campaigns using searchStream.
  * @param {object} config - Configuration object
  * @param {string} accessToken - Current OAuth2 access token
  * @returns {Promise<Array>} Array of parsed PMax asset group objects
@@ -184,9 +184,8 @@ export async function fetchActivePMaxAssetGroups(config, accessToken) {
       campaign.status 
     FROM asset_group 
     WHERE campaign.advertising_channel_type = 'PERFORMANCE_MAX' 
-      AND asset_group.status IN ('ENABLED', 'PAUSED') 
-      AND campaign.status IN ('ENABLED', 'PAUSED') 
-    LIMIT 10
+      AND asset_group.status = 'ENABLED' 
+      AND campaign.status = 'ENABLED'
   `.replace(/\s+/g, ' ').trim();
 
   try {
