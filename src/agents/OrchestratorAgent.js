@@ -18,10 +18,7 @@ export default class OrchestratorAgent extends BaseAgent {
     try {
       const ads = await this.runSkill(this.fetchAdsSkill, config, accessToken);
       this.log(`Successfully fetched ${ads.length} active ads.`);
-      // Enforce the requirement: Limit processing to exactly 10 active ads.
-      const targetAds = ads.slice(0, 10);
-      this.log(`Limiting pipeline processing to ${targetAds.length} ads.`);
-      return targetAds;
+      return ads;
     } catch (error) {
       this.log(`Error fetching ads: ${error.message}`);
       throw error;
